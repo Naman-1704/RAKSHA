@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteers - NGO Resource Allocation</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="navbar-brand">NGO Connect</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="navbar-nav" id="navbarNav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="volunteer.html" class="active">Volunteers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="container">
+        <h1 class="mb-2">Volunteer Management</h1>
+
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+
+        <!-- Stats -->
+        <div class="stats-grid mb-2">
+            <div class="stat-card">
+                <div class="stat-value" id="totalVolunteers">-</div>
+                <div class="stat-label">Total Volunteers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="availableVolunteers">-</div>
+                <div class="stat-label">Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="assignedTasks">-</div>
+                <div class="stat-label">Assigned Tasks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="completedTasks">-</div>
+                <div class="stat-label">Completed</div>
+            </div>
+        </div>
+
+        <div class="grid grid-2">
+            <!-- Register Volunteer Form -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🤝 Register Volunteer</h2>
+                </div>
+                <div class="card-body">
+                    <form id="volunteerForm" onsubmit="handleVolunteerRegister(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="volName">Full Name *</label>
+                            <input type="text" id="volName" class="form-control"
+                                   placeholder="e.g., John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="volSkills">Skills (comma-separated) *</label>
+                            <input type="text" id="volSkills" class="form-control"
+                                   placeholder="e.g., medical, plumbing, teaching" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="volLat">Latitude *</label>
+                            <input type="number" id="volLat" class="form-control"
+                                   placeholder="e.g., 28.6139" step="0.0001" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="volLng">Longitude *</label>
+                            <input type="number" id="volLng" class="form-control"
+                                   placeholder="e.g., 77.2090" step="0.0001" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="volPhone">Phone</label>
+                            <input type="tel" id="volPhone" class="form-control"
+                                   placeholder="+91-9876543210">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="volEmail">Email</label>
+                            <input type="email" id="volEmail" class="form-control"
+                                   placeholder="volunteer@email.com">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Register Volunteer
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Match Recommendations -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🎯 Match Recommendations</h2>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-secondary btn-block mb-2" onclick="loadMatchRecommendations()">
+                        Get All Matches
+                    </button>
+
+                    <div id="matchResults" style="max-height: 400px; overflow-y: auto;">
+                        <em class="text-muted">Click "Get All Matches" to see recommendations</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Volunteers List -->
+        <div class="card mt-2">
+            <div class="card-header">
+                <h2 class="card-title">👥 All Volunteers</h2>
+                <button class="btn btn-outline" onclick="loadVolunteers()">Refresh</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Skills</th>
+                            <th>Location</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="volunteersTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <div class="spinner"></div>
+                                Loading volunteers...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Assigned Tasks -->
+        <div class="card mt-2">
+            <div class="card-header">
+                <h2 class="card-title">📋 Assigned Tasks</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Issue</th>
+                            <th>Location</th>
+                            <th>Volunteer</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasksTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <div class="spinner"></div>
+                                Loading tasks...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 NGO Resource Allocation System</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/volunteer.js"></script>
+</body>
+</html>

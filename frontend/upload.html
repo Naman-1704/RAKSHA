@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Data - NGO Resource Allocation</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="navbar-brand">NGO Connect</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="navbar-nav" id="navbarNav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="upload.html" class="active">Upload</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="volunteer.html">Volunteers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="container">
+        <h1 class="mb-2">Upload NGO Data</h1>
+
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+
+        <div class="grid grid-2">
+            <!-- Form Upload -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📝 Single Issue Form</h2>
+                </div>
+                <div class="card-body">
+                    <form id="uploadForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="location">Location *</label>
+                            <input type="text" id="location" class="form-control"
+                                   placeholder="e.g., Village A, District Name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="issue">Issue Description *</label>
+                            <textarea id="issue" class="form-control" rows="4"
+                                      placeholder="e.g., No clean water for 100 people. The only well is contaminated."
+                                      required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="peopleCount">Number of People Affected *</label>
+                            <input type="number" id="peopleCount" class="form-control"
+                                   placeholder="e.g., 100" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="latitude">Latitude *</label>
+                            <input type="number" id="latitude" class="form-control"
+                                   placeholder="e.g., 28.6139" step="0.0001" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="longitude">Longitude *</label>
+                            <input type="number" id="longitude" class="form-control"
+                                   placeholder="e.g., 77.2090" step="0.0001" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="contactInfo">Contact Information</label>
+                            <input type="text" id="contactInfo" class="form-control"
+                                   placeholder="e.g., contact@ngo.org">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Upload Issue
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- CSV Upload -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 CSV Bulk Upload</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning mb-2">
+                        <strong>CSV Format:</strong> location, issue, people_count, latitude, longitude, contact_info
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="csvFile">Select CSV File</label>
+                        <input type="file" id="csvFile" class="form-control" accept=".csv" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Preview (first 5 rows)</label>
+                        <div id="csvPreview" style="max-height: 200px; overflow-y: auto; background: var(--bg-color); padding: 1rem; border-radius: 8px; font-size: 0.875rem;">
+                            <em class="text-muted">Select a file to preview</em>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-block" onclick="handleCSVUpload()">
+                        Upload CSV
+                    </button>
+
+                    <div class="mt-2">
+                        <button class="btn btn-outline btn-block" onclick="downloadSampleCSV()">
+                            📥 Download Sample CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Classification Demo -->
+        <div class="card mt-2">
+            <div class="card-header">
+                <h2 class="card-title">🤖 Test AI Classification</h2>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-2">
+                    <div>
+                        <div class="form-group">
+                            <label class="form-label" for="testText">Enter Issue Text</label>
+                            <textarea id="testText" class="form-control" rows="3"
+                                      placeholder="e.g., No clean water for 100 people"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="testPeople">People Count</label>
+                            <input type="number" id="testPeople" class="form-control" value="100">
+                        </div>
+                        <button class="btn btn-primary" onclick="testClassification()">
+                            Classify Issue
+                        </button>
+                    </div>
+                    <div id="classificationResult" style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                        <em class="text-muted">Results will appear here...</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 NGO Resource Allocation System</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>

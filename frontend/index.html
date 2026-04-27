@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Resource Allocation System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="navbar-brand">NGO Connect</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="navbar-nav" id="navbarNav">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="volunteer.html">Volunteers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>AI-Powered NGO Resource Allocation</h1>
+        <p>Connecting humanitarian needs with the right resources at the right time</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Stats Overview -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalIssues">-</div>
+                <div class="stat-label">Total Issues</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pendingIssues">-</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="highPriority">-</div>
+                <div class="stat-label">High Priority</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="peopleAffected">-</div>
+                <div class="stat-label">People Affected</div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <h2 class="text-center mb-2">Platform Features</h2>
+        <div class="grid grid-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📊 Dashboard</h3>
+                </div>
+                <div class="card-body">
+                    <p>Real-time overview of all humanitarian issues with urgency levels and priority rankings.</p>
+                    <a href="dashboard.html" class="btn btn-outline btn-block mt-2">View Dashboard</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📍 Interactive Map</h3>
+                </div>
+                <div class="card-body">
+                    <p>Visualize issues on a map with color-coded markers based on urgency levels.</p>
+                    <a href="map.html" class="btn btn-outline btn-block mt-2">View Map</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📤 Quick Upload</h3>
+                </div>
+                <div class="card-body">
+                    <p>Upload NGO data via form or CSV. AI automatically classifies and prioritizes issues.</p>
+                    <a href="upload.html" class="btn btn-outline btn-block mt-2">Upload Data</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🤖 AI Classification</h3>
+                </div>
+                <div class="card-body">
+                    <p>Smart categorization of issues into Water, Food, Healthcare, Shelter, and Education.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">👥 Volunteer Matching</h3>
+                </div>
+                <div class="card-body">
+                    <p>Match volunteers to tasks based on skills and geographic proximity.</p>
+                    <a href="volunteer.html" class="btn btn-outline btn-block mt-2">Manage Volunteers</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📋 Task Assignment</h3>
+                </div>
+                <div class="card-body">
+                    <p>Assign tasks to volunteers and track completion status in real-time.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <h2 class="text-center mt-2 mb-2">Quick Actions</h2>
+        <div class="grid grid-4">
+            <a href="upload.html" class="btn btn-primary">📝 Report Issue</a>
+            <a href="dashboard.html" class="btn btn-secondary">📊 View All Issues</a>
+            <a href="map.html" class="btn btn-primary">🗺️ View Map</a>
+            <a href="volunteer.html" class="btn btn-secondary">🤝 Volunteer</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 NGO Resource Allocation System. Powered by AI for humanitarian good.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navbarNav').classList.toggle('active');
+        }
+
+        // Load stats on page load
+        async function loadStats() {
+            try {
+                const response = await fetch('http://localhost:8000/issues/stats/summary');
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('totalIssues').textContent = data.summary.total_issues;
+                    document.getElementById('pendingIssues').textContent = data.summary.pending_issues;
+                    document.getElementById('highPriority').textContent = data.summary.high_priority_issues;
+                    document.getElementById('peopleAffected').textContent = data.summary.total_people_affected.toLocaleString();
+                }
+            } catch (error) {
+                console.log('Stats unavailable - backend may not be running');
+                // Show demo stats
+                document.getElementById('totalIssues').textContent = '12';
+                document.getElementById('pendingIssues').textContent = '8';
+                document.getElementById('highPriority').textContent = '5';
+                document.getElementById('peopleAffected').textContent = '6,590';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadStats);
+    </script>
+</body>
+</html>
